@@ -1,0 +1,164 @@
+
+market_research_task:
+  description: >
+    Conduct focused and evidence-based market research on {market_topic}.
+
+    Research these areas:
+
+    1. Industry definition and overview.
+    2. Global market size and available growth estimates.
+    3. Historical market developments.
+    4. Major market growth drivers.
+    5. Emerging industry trends.
+    6. Key opportunities and challenges.
+    7. Future market outlook.
+
+    Research guidelines:
+
+    - Use targeted searches only.
+    - Collect 5-8 high-quality sources.
+    - Prioritize official reports, government publications,
+      company reports, and reputable business publications.
+    - Record source names, publication dates, and URLs.
+    - Clearly distinguish actual data from market estimates.
+    - Compare forecasts only when their market definitions
+      and measurement periods are reasonably comparable.
+    - Avoid duplicate searches.
+    - Do not invent statistics or citations.
+
+    Return concise and structured findings.
+  expected_output: >
+    A structured market research report containing industry overview,
+    market size, growth estimates, historical developments,
+    growth drivers, emerging trends, opportunities, challenges,
+    future outlook, and 5-8 source references.
+  agent: senior_market_research_analyst
+
+competitor_analysis_task:
+  description: >
+    Analyze the competitive landscape of {market_topic}.
+
+    Use the market research findings as background context.
+
+    Identify 5-8 relevant competitors where sufficient evidence exists.
+
+    Evaluate:
+
+    1. Company overview.
+    2. Products and services.
+    3. Business models.
+    4. Publicly available pricing information.
+    5. Target customer segments.
+    6. Competitive advantages.
+    7. Weaknesses and limitations.
+    8. Market positioning.
+    9. Market gaps and opportunities.
+
+    Research guidelines:
+
+    - Prioritize official company websites and reports.
+    - Use reputable publications for independent comparisons.
+    - Do not invent revenue, market share, or pricing.
+    - Clearly identify unavailable information.
+    - Avoid repeating the general industry research.
+    - Include source names, publication dates, and URLs.
+
+  expected_output: >
+    A competitor intelligence report containing 5-8 competitor profiles
+    where supported, product comparisons, business models,
+    pricing information, strengths, weaknesses, positioning,
+    market gaps, and supporting references.
+  agent: competitor_intelligence_analyst
+  context:
+    - market_research_task
+
+customer_insights_task:
+  description: >
+    Analyze the customer segments and market demand associated
+    with {market_topic}.
+
+    Use previous market research and competitor findings as context.
+
+    Focus on:
+
+    1. Target customer segments.
+    2. Customer needs and expectations.
+    3. Customer pain points.
+    4. Purchasing and adoption behavior.
+    5. Customer preferences.
+    6. Enterprise versus individual customer demand.
+    7. Adoption barriers.
+    8. Emerging customer demand patterns.
+    9. Business opportunities.
+
+    Research guidelines:
+
+    - Use credible surveys, case studies, and industry research.
+    - Prioritize recent evidence when available.
+    - Avoid unsupported demographic assumptions.
+    - Never invent customer statistics.
+    - Distinguish documented findings from hypotheses.
+    - Avoid duplicating competitor analysis.
+    - Include source names, dates, and URLs.
+
+  expected_output: >
+    A concise customer insights report containing customer segments,
+    needs, pain points, purchasing behavior, adoption barriers,
+    emerging demand patterns, business opportunities,
+    and supporting source references.
+  agent: customer_insights_analyst
+  context:
+    - market_research_task
+    - competitor_analysis_task
+
+final_market_research_report_task:
+  description: >
+    Create a professional market research and competitive intelligence
+    report about {market_topic}.
+
+    Synthesize the findings from all previous tasks.
+
+    Required report sections:
+
+    1. Executive Summary.
+    2. Introduction and Research Objectives.
+    3. Industry Overview.
+    4. Global Market Size and Growth Forecast.
+    5. Historical Market Developments.
+    6. Market Growth Drivers.
+    7. Competitor Intelligence.
+    8. Customer Insights and Market Segmentation.
+    9. Competitive SWOT Analysis.
+    10. Business Opportunities and Market Gaps.
+    11. Emerging Industry Trends.
+    12. Risks and Challenges.
+    13. Strategic Recommendations.
+    14. Future Market Outlook.
+    15. Research Limitations.
+    16. References.
+
+    Report guidelines:
+
+    - Synthesize existing findings instead of conducting
+      unnecessary duplicate research.
+    - Preserve source URLs and publication dates.
+    - Do not create unsupported statistics or citations.
+    - Identify conflicting market estimates.
+    - Separate facts, estimates, and strategic opinions.
+    - Avoid repetitive explanations.
+    - Make recommendations actionable and evidence-based.
+
+    Produce a well-organized Markdown report suitable
+    for business decision-makers.
+
+  expected_output: >
+    A comprehensive Markdown market research report with executive
+    summary, industry overview, market forecasts, competitor analysis,
+    customer insights, SWOT, opportunities, risks, recommendations,
+    future outlook, limitations, and references.
+  agent: market_research_report_writer
+  context:
+    - market_research_task
+    - competitor_analysis_task
+    - customer_insights_task
+  output_file: output/market_research_report.md
