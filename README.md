@@ -1,144 +1,381 @@
 # AI Market Research and Competitive Intelligence Crew
 
-A [CrewAI](https://docs.crewai.com)-powered research system that runs a sequential multi-agent workflow to produce structured market research and competitive intelligence reports — with a Streamlit UI (**Research Desk**), a classic Python crew, and a JSON-first crew definition.
+An AI-powered market research and competitive intelligence system built with [CrewAI](https://docs.crewai.com). It uses a sequential multi-agent workflow to research industries, analyze competitors, understand customer behavior, and generate structured, evidence-based market research reports.
 
-**Author:** Monower Hossen · **License:** [MIT](LICENSE)
+The project includes a Streamlit-based **Research Desk**, a traditional Python CrewAI implementation, and a JSON-first crew configuration.
+
+**Author:** Monower Hossen
+**License:** [MIT](LICENSE)
+
+---
 
 ## Features
 
-- **Four specialized agents** working in sequence:
-  1. **Senior Market Research Analyst** — industry definition, market size, growth, trends, outlook
-  2. **Competitor Intelligence Analyst** — competitor profiles, business models, positioning, SWOT inputs
-  3. **Customer Insights Analyst** — segments, demand, pain points, adoption barriers
-  4. **Market Research Report Writer** — final structured Markdown report with references
-- **Web research tools** — `SerperDevTool` (search) and `ScrapeWebsiteTool` for source-backed findings
-- **Research Desk UI** — Streamlit app with topic suggestions, run history, report preview, and Markdown download
-- **Dual configuration** — classic YAML crew (`src/…/config/`) used by the app/CLI, plus JSON-first crew (`crew.jsonc` + `agents/`)
-- **Evidence rules baked into prompts** — no invented statistics; sources, dates, and URLs preserved
+- **Multi-Agent Research Workflow:** Four specialized AI agents collaborate sequentially to produce comprehensive research reports.
+
+  1. **Senior Market Research Analyst** – Defines the industry, evaluates market size, analyzes growth patterns, identifies trends, and assesses future opportunities.
+  2. **Competitor Intelligence Analyst** – Researches competitors, business models, market positioning, competitive advantages, and SWOT insights.
+  3. **Customer Insights Analyst** – Identifies customer segments, market demand, customer pain points, and adoption barriers.
+  4. **Market Research Report Writer** – Combines research findings into a structured Markdown report with references.
+
+- **Web Research Integration:** Uses `SerperDevTool` for web searches and `ScrapeWebsiteTool` for extracting information from relevant websites.
+
+- **Research Desk UI:** A Streamlit interface featuring topic suggestions, research execution, run history, report previews, and Markdown downloads.
+
+- **Dual Crew Architecture:** Supports both classic YAML-based crew configuration and JSON-first crew definitions.
+
+- **Evidence-Based Research:** Agent instructions emphasize source verification, accurate statistics, publication dates, and reference URLs.
+
+- **Report Generation:** Produces structured market research reports in Markdown format.
+
+- **Local Report Storage:** Saves generated reports and application logs locally.
+
+---
+
+## Technology Stack
+
+| Technology        | Purpose                               |
+| ----------------- | ------------------------------------- |
+| Python            | Core programming language             |
+| CrewAI            | Multi-agent orchestration             |
+| Streamlit         | Research Desk interface               |
+| Serper.dev        | Web search integration                |
+| ScrapeWebsiteTool | Website content extraction            |
+| Ollama            | Optional local LLM inference          |
+| YAML              | Classic agent and task configuration  |
+| JSONC             | JSON-first crew configuration         |
+| uv                | Dependency and environment management |
+
+---
 
 ## Requirements
 
-- Python 3.10 – 3.13
+- Python 3.10–3.13
 - [uv](https://docs.astral.sh/uv/) (recommended) or pip
-- A [Serper.dev](https://serper.dev) API key (web search)
-- Optional: a local [Ollama](https://ollama.com) model (the JSON agent defaults to `ollama/qwen3:1.7b`), or other LLM keys your `.env` configures
+- [Serper.dev API Key](https://serper.dev) for web search
+- An LLM provider configured through environment variables
 
-## Setup
+**Optional:**
+
+- [Ollama](https://ollama.com) for local model inference.
+- Groq or Gemini API keys for compatible LLM configurations.
+
+The JSON-first agent currently defaults to `ollama/qwen3:1.7b`.
+
+---
+
+## Installation
+
+### 1. Clone the Repository
 
 ```bash
-# Clone and enter the project
 git clone <repo-url>
 cd AI-Market-Research-and-Competitive-Intelligence-Crew
-
-# Install dependencies (creates .venv and syncs uv.lock)
-uv sync
-# or: pip install -r <requirements> / pip install -e .
 ```
 
-Create a `.env` file in the project root (never commit it):
+### 2. Install Dependencies
+
+Using uv:
+
+```bash
+uv sync
+```
+
+Alternatively, using pip:
+
+```bash
+pip install -r requirements.txt
+```
+
+Or install the project in editable mode:
+
+```bash
+pip install -e .
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the project root.
 
 ```env
-# Required — web search
-SERPER_API_KEY=your_serper_key
+# Required: Web Search
+SERPER_API_KEY=your_serper_api_key
 
-# Model settings used by your CrewAI/LLM configuration
-MODEL=...
-API_BASE=...
+# LLM Configuration
+MODEL=your_model_name
+API_BASE=your_api_base_url
 
-# Optional flags checked by the Streamlit app
-GROQ_API_KEY=...
-GEMINI_API_KEY=...
+# Optional: LLM Provider Credentials
+GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
 ```
+
+Replace the placeholder values with your actual credentials and model configuration.
+
+**Security:** Never commit `.env` files, API keys, or other sensitive credentials to GitHub.
+
+---
 
 ## Usage
 
-### 1. Streamlit UI (Research Desk)
+The project supports three execution methods.
+
+### 1. Streamlit Research Desk
+
+Launch the web interface:
 
 ```bash
 uv run streamlit run app.py
 ```
 
-Open the local URL, enter a research topic (or pick an example), and start researching. Results appear under **Final report** / **Raw output** and can be downloaded as Markdown. Completed runs are kept in session **Research history**.
+Open the local URL provided by Streamlit.
 
-Reports are also written to `output/market_research_report.md`; logs go to `logs/research.log`.
+From the Research Desk, you can:
 
-### 2. Classic crew (CLI)
+- Enter a custom market research topic.
+- Select from suggested research topics.
+- Start a multi-agent research workflow.
+- Preview generated research reports.
+- View raw agent outputs.
+- Access previous research runs during the session.
+- Download completed reports in Markdown format.
 
-Interactive entry point (`src/ai_market_research/main.py`):
+Generated reports are saved to:
+
+```text
+output/market_research_report.md
+```
+
+Application logs are stored in:
+
+```text
+logs/research.log
+```
+
+### 2. Classic CrewAI Implementation
+
+Run the interactive CLI application:
 
 ```bash
 uv run python -m ai_market_research.main
-# or run the file after ensuring src/ is on PYTHONPATH
 ```
 
-You will be prompted for a research topic (e.g. `Artificial Intelligence Market in Bangladesh`). The crew runs sequentially and saves the report under `output/`.
+The application prompts you to enter a research topic.
 
-### 3. JSON-first crew
+Example:
+
+```text
+Artificial Intelligence Market in Bangladesh
+```
+
+The four specialized agents execute sequentially and generate a structured market research report.
+
+**Entry point:**
+
+```text
+src/ai_market_research/main.py
+```
+
+### 3. JSON-First Crew
+
+Run the JSON-first crew configuration:
 
 ```bash
 crewai run
 ```
 
-Uses `crew.jsonc` (single **Senior Market Research Analyst** agent defined in `agents/senior_market_research_analyst.jsonc`). `crewai run` prompts for any `{placeholder}` inputs, such as `market_topic`.
+This implementation uses:
 
-> **Note:** `custom:<name>` tool references execute `tools/<name>.py` as local Python code when the crew loads. Only run crew projects from sources you trust.
+- `crew.jsonc` – Main crew definition.
+- `agents/senior_market_research_analyst.jsonc` – Agent configuration.
 
-## Project structure
+The CLI prompts for required placeholder inputs, such as:
 
+```text
+market_topic
 ```
-.
-├── app.py                          # Streamlit Research Desk UI
-├── crew.jsonc                      # JSON-first crew definition
-├── agents/                         # JSONC agent definitions
+
+**Security Note:** Custom tool references such as `custom:<name>` execute local Python code from the corresponding `tools/<name>.py` file. Only execute configurations from trusted sources.
+
+---
+
+## Project Structure
+
+```text
+AI-Market-Research-and-Competitive-Intelligence-Crew/
+│
+├── app.py
+│
+├── crew.jsonc
+│
+├── agents/
 │   └── senior_market_research_analyst.jsonc
-├── src/ai_market_research/
-│   ├── crew.py                     # MarketResearchCrew (4 agents, sequential)
-│   ├── main.py                     # CLI entry point
-│   └── config/
-│       ├── agents.yaml             # Agent roles, goals, backstories
-│       └── tasks.yaml              # 4 tasks + context + output_file
-├── knowledge/                      # Optional knowledge files for agents
-├── skills/                         # CrewAI skills (optional)
-├── tools/                          # Custom tools (Python)
-├── output/                         # Generated reports (gitignored)
-├── logs/                           # Runtime logs (gitignored)
-├── pyproject.toml                  # Project metadata & dependencies
-└── uv.lock                         # Locked dependencies
+│
+├── src/
+│   └── ai_market_research/
+│       ├── crew.py
+│       ├── main.py
+│       │
+│       └── config/
+│           ├── agents.yaml
+│           └── tasks.yaml
+│
+├── knowledge/
+│   └── Optional knowledge files
+│
+├── skills/
+│   └── Optional CrewAI skills
+│
+├── tools/
+│   └── Custom Python tools
+│
+├── output/
+│   └── Generated research reports
+│
+├── logs/
+│   └── Application logs
+│
+├── pyproject.toml
+├── uv.lock
+├── README.md
+└── LICENSE
 ```
 
-## How the workflow runs
+---
 
-| # | Task | Agent | Context from |
-|---|------|--------|--------------|
-| 1 | `market_research_task` | Senior Market Research Analyst | — |
-| 2 | `competitor_analysis_task` | Competitor Intelligence Analyst | Task 1 |
-| 3 | `customer_insights_task` | Customer Insights Analyst | Tasks 1–2 |
-| 4 | `final_market_research_report_task` | Market Research Report Writer | Tasks 1–3 |
+## Multi-Agent Workflow
 
-Process: **sequential**. The final task writes to `output/market_research_report.md` with sections from executive summary through references.
+The system follows a sequential execution process in which each agent builds upon the research completed by previous agents.
 
-## Configuration notes
+| Step | Task                                | Assigned Agent                  | Context          |
+| ---- | ----------------------------------- | ------------------------------- | ---------------- |
+| 01   | `market_research_task`              | Senior Market Research Analyst  | Initial research |
+| 02   | `competitor_analysis_task`          | Competitor Intelligence Analyst | Task 1           |
+| 03   | `customer_insights_task`            | Customer Insights Analyst       | Tasks 1–2        |
+| 04   | `final_market_research_report_task` | Market Research Report Writer   | Tasks 1–3        |
 
-- **Agents / tasks (classic):** edit `src/ai_market_research/config/agents.yaml` and `tasks.yaml`. Placeholders like `{market_topic}` are filled from `kickoff(inputs={...})`.
-- **JSON crew:** edit `crew.jsonc` and `agents/*.jsonc`. Tool refs: built-in names (e.g. `SerperDevTool`) or `custom:<name>` → `tools/<name>.py`.
-- **Model / limits:** agent `llm`, `max_iter`, and `max_execution_time` are set in `crew.py` (and the JSONC agent file). The JSON agent currently targets `ollama/qwen3:1.7b`.
-- **CrewAI docs:** https://docs.crewai.com — check the installed version (`uv run python -c "import crewai; print(crewai.__version__)"`) when API details matter.
+**Execution Process:** Sequential
+
+\<pre> Research Topic       │       ▼ Senior Market Research Analyst       │       ▼ Competitor Intelligence Analyst       │       ▼ Customer Insights Analyst       │       ▼ Market Research Report Writer       │       ▼ Final Market Research Report       │       ▼ Markdown Output + References \</pre>
+
+The final report is written to:
+
+```text
+output/market_research_report.md
+```
+
+The report includes sections ranging from an executive summary and market overview to competitive analysis, customer insights, opportunities, risks, and references.
+
+---
+
+## Configuration
+
+### Classic YAML Configuration
+
+The classic CrewAI implementation uses two primary configuration files.
+
+**Agent configuration:**
+
+```text
+src/ai_market_research/config/agents.yaml
+```
+
+Defines agent roles, goals, backstories, and LLM-related settings.
+
+**Task configuration:**
+
+```text
+src/ai_market_research/config/tasks.yaml
+```
+
+Defines task descriptions, expected outputs, context dependencies, and report output paths.
+
+Dynamic placeholders such as `{market_topic}` are populated through:
+
+```python
+kickoff(inputs={"market_topic": topic})
+```
+
+### JSON-First Configuration
+
+The JSON-first implementation uses:
+
+```text
+crew.jsonc
+agents/
+└── senior_market_research_analyst.jsonc
+```
+
+Supported tool references include:
+
+- Built-in tools, such as `SerperDevTool`.
+- Custom tools, referenced through `custom:<name>`.
+
+Custom Python tools are loaded from the `tools/` directory.
+
+### LLM Configuration
+
+Model settings are configured through the relevant agent definitions and Python crew implementation.
+
+Important settings include:
+
+- `llm`
+- `max_iter`
+- `max_execution_time`
+
+The classic crew configuration and JSON-first configuration may use different model settings.
+
+---
 
 ## Troubleshooting
 
-| Symptom | What to check |
-|--------|----------------|
-| `SERPER_API_KEY is missing` | `.env` in project root; restart the app after editing |
-| Crew import error in the UI | Expand **Technical details**; confirm `uv sync` finished and `src/` package installs |
-| Timeout / long runs | Agent `max_execution_time` in `crew.py`, network/LLM latency, topic scope |
-| Empty or failed run | `logs/research.log`, API keys, model endpoint (`MODEL`, `API_BASE`) |
+| Problem                         | Possible Solution                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------- |
+| `SERPER_API_KEY is missing`     | Verify that `.env` exists in the project root and contains a valid API key.                 |
+| Crew import error in Streamlit  | Run `uv sync` and verify that the `src/` package is correctly installed.                    |
+| Long execution time             | Review agent execution limits, network connectivity, LLM latency, and research topic scope. |
+| Empty or failed research output | Check API credentials, model configuration, and application logs.                           |
+| Model connection failure        | Verify `MODEL`, `API_BASE`, and the availability of the configured LLM provider.            |
+
+To inspect the installed CrewAI version:
+
+```bash
+uv run python -c "import crewai; print(crewai.__version__)"
+```
+
+For additional details, inspect:
+
+```text
+logs/research.log
+```
+
+---
 
 ## Security
 
-- Never commit `.env` or API keys.
-- JSON `custom:` tools and Python refs in config execute local code — only run trusted projects.
-- Deployment tokens (if you deploy to CrewAI AMP) belong in AMP settings, not in `.env` or the repo.
+- Never commit `.env` files or API credentials.
+- Keep API keys private and use environment variables for configuration.
+- Review custom Python tools before execution.
+- Only run CrewAI projects and configurations from trusted sources.
+- Store deployment credentials securely in the appropriate deployment platform.
+- Do not expose sensitive configuration values in application logs or generated reports.
+
+---
+
+## Documentation
+
+- [CrewAI Documentation](https://docs.crewai.com)
+- [Streamlit Documentation](https://docs.streamlit.io)
+- [Serper.dev](https://serper.dev)
+- [Ollama Documentation](https://docs.ollama.com)
+- [uv Documentation](https://docs.astral.sh/uv/)
+
+---
 
 ## License
 
-MIT © 2026 Monower Hossen — see [LICENSE](LICENSE).
+This project is licensed under the MIT License.
+
+Copyright © 2026 Monower Hossen.
+
+See the [LICENSE](LICENSE) file for details.
