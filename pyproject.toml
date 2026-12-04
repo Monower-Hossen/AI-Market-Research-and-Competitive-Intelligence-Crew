@@ -2,10 +2,14 @@
 name = "ai_market_research_and_competitive_intelligence_crew"
 version = "0.1.0"
 description = "AI-Market-Research-and-Competitive-Intelligence-Crew using crewAI"
-authors = [{ name = "Your Name", email = "you@example.com" }]
+authors = [{ name = "Monower Hossen", email = "monower.cse@gmail.com" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
-    "crewai[tools]>=1.15.47,<2.0.0"
+    "crewai-tools>=1.15.48",
+    "crewai[tools]>=1.15.47,<2.0.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "streamlit>=1.65.0",
 ]
 
 [build-system]
@@ -13,7 +17,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-only-include = ["agents", "crew.jsonc", "tools", "knowledge", "skills"]
+packages = ["src/ai_market_research"]
 
 [tool.crewai]
 type = "crew"
