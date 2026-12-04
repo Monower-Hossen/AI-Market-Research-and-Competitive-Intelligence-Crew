@@ -325,6 +325,14 @@ Important settings include:
 
 The classic crew configuration and JSON-first configuration may use different model settings.
 
+## Screenshots
+
+### 1. Research Desk
+![Research Desk](screenshots/research-desk.png)
+
+### 2. Generated Research Report
+![Research Report](screenshots/research-report.png)
+
 ---
 
 ## Troubleshooting
